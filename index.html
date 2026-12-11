@@ -5,48 +5,102 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alper Şahin</title>
 <meta name="description" content="Alper Şahin, 3rd-year Statistics and Computer Engineering student at Yıldız Technical University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #1c1917; --muted: #57534e; --line: #e7e5e4; --soft: #fafaf9; --link: #1d4ed8; }
+  :root { --ink: #1c1917; --text: #292524; --muted: #57534e; --sub: #44403c; --line: #e7e5e4; --soft: #fafaf9; --link: #1d4ed8; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: #fff; }
   a { color: var(--ink); }
   a:hover { color: var(--link); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 120px; }
+
   nav { border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-top: 18px; padding-bottom: 18px; }
-  nav .name { font-weight: 600; font-size: 19px; text-decoration: none; }
-  nav ul { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
-  nav ul a { display: inline-block; padding: 6px 0; }
-  section { border-bottom: 1px solid var(--line); padding: 64px 0; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 22px; }
+  .brand { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; }
+  .menu { display: flex; gap: 28px; font-size: 15px; }
+  .short { display: none; }
+
+  section { border-bottom: 1px solid var(--line); }
   section:last-of-type { border-bottom: 0; }
-  h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.02em; }
-  h2 { font-size: 28px; margin: 0 0 20px; }
-  h3 { font-size: 20px; margin: 0 0 8px; }
-  .lead { font-size: clamp(18px, 2.4vw, 22px); color: #44403c; max-width: 760px; margin: 0; line-height: 1.45; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 8px; text-decoration: none; font-size: 15px; }
-  .btn.primary { background: var(--ink); color: #fff; }
-  .btn.primary:hover { background: #3f3a36; color: #fff; }
-  .split { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 48px; }
-  .split p { margin: 0 0 12px; font-size: 17px; }
-  .split p.second { color: var(--muted); }
-  .project { display: grid; grid-template-columns: 2fr 3fr; gap: 24px 40px; align-items: start; }
-  .project img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
-  .project p { margin: 0 0 12px; }
-  .row { display: flex; gap: 16px; margin-bottom: 6px; }
+
+  .hero { padding: 96px 0 80px; }
+  .hero h1 { margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 64px; font-weight: 600; line-height: 1.05; }
+  .hero p { margin: 0; font-size: 22px; color: var(--sub); max-width: 760px; line-height: 1.4; }
+  .hero p.note { margin-top: 12px; font-size: 15px; color: var(--muted); }
+  .buttons { display: flex; gap: 12px; margin-top: 28px; }
+  .btn { padding: 12px 22px; border: 1px solid var(--ink); border-radius: 8px; text-decoration: none; font-size: 15px; text-align: center; }
+  .btn.dark { background: var(--ink); color: #fff; }
+  .btn.dark:hover { background: #3f3a36; color: #fff; }
+
+  .split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+  .split > .body { grid-column: span 2; }
+  h2 { margin: 0; font-size: 28px; font-weight: 600; }
+  .about { padding: 64px 0; }
+  .about p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); }
+
+  .projects { padding: 64px 0; }
+  .projects h2 { margin-bottom: 28px; }
+  .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 40px; align-items: start; }
+  .slot { grid-column: span 2; height: 210px; background: #f5f5f4; border: 1px dashed #a8a29e; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); }
+  .card { grid-column: span 3; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; }
+  .card h3 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+  .card .grey { color: var(--muted); }
+  .card .code { padding: 8px 0; font-size: 14px; }
+
+  .tools { padding: 56px 0; }
+  .rows { display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.6; }
+  .row { display: flex; gap: 16px; }
   .row .label { min-width: 110px; color: var(--muted); }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; padding: 0; list-style: none; font-size: 13px; }
-  .tags li { border: 1px solid #a8a29e; border-radius: 99px; padding: 2px 10px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-  .links a { display: inline-block; padding: 6px 0; }
-  .contact p { font-size: 17px; color: #44403c; margin: 0 0 16px; }
-  .contact .links { font-size: 17px; }
-  footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; }
+
+  .log { padding: 56px 0; background: var(--soft); }
+  .log .rows { font-size: 15px; gap: 12px; }
+  .log .row .label { min-width: 90px; }
+
+  .contact { padding: 72px 0; }
+  .contact h2 { margin-bottom: 16px; }
+  .contact p { margin: 0 0 16px; font-size: 17px; color: var(--sub); }
+  .contact .links { display: flex; gap: 28px; font-size: 17px; }
+
   @media (max-width: 720px) {
-    section { padding: 44px 0; }
-    .split, .project { grid-template-columns: 1fr; }
-    .buttons .btn { flex: 1 1 100%; }
-    .row { flex-direction: column; gap: 0; margin-bottom: 10px; }
+    .wrap { padding: 0 20px; }
+    nav .wrap { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 16px; padding-bottom: 16px; }
+    .brand { font-size: 18px; }
+    .menu { flex-wrap: wrap; gap: 4px 18px; font-size: 14px; }
+    .menu a { padding: 6px 0; }
+    .long { display: none; }
+    .short { display: inline; }
+
+    .hero { padding: 40px 0 36px; }
+    .hero h1 { font-size: 38px; line-height: 1.1; margin-bottom: 14px; }
+    .hero p { font-size: 16px; line-height: 1.5; }
+    .hero p.note { font-size: 14px; }
+    .buttons { flex-direction: column; gap: 10px; }
+    .btn { height: 48px; display: flex; align-items: center; justify-content: center; padding: 0; }
+
+    .split { grid-template-columns: 1fr; gap: 10px; }
+    .split > .body { grid-column: auto; }
+    h2 { font-size: 22px; }
+    .about, .projects, .tools, .log { padding: 32px 0; }
+    .about p { font-size: 15px; }
+    .projects h2 { margin-bottom: 14px; }
+
+    .cards { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+    .slot { width: 100%; height: 170px; font-size: 13px; margin-top: 4px; }
+    .card { font-size: 14px; padding-bottom: 18px; border-bottom: 1px dashed #d6d3d1; }
+    .card:last-child { border-bottom: 0; padding-bottom: 0; }
+    .card h3 { font-size: 17px; margin-top: 4px; }
+
+    .rows { font-size: 15px; }
+    .row { flex-direction: column; gap: 0; }
+
+    .contact { padding: 36px 0 48px; }
+    .contact p { font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
+    .contact .links { flex-wrap: wrap; gap: 0 24px; font-size: 15px; }
+    .contact .links a { padding: 10px 0; }
+    .contact .links a.mail { flex-basis: 100%; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--ink); color: #fff; border-radius: 8px; text-decoration: none; margin-bottom: 4px; padding: 0; }
   }
 </style>
 </head>
@@ -54,64 +108,84 @@
 
 <nav>
   <div class="wrap">
-    <a class="name" href="#top">Alper Şahin</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#tools">Tools</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <span class="brand">Alper Şahin</span>
+    <div class="menu">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#log"><span class="long">Learning log</span><span class="short">Log</span></a>
+      <a href="#contact">Contact</a>
+    </div>
   </div>
 </nav>
 
-<main id="top">
-  <section>
+<main>
+  <section class="hero">
     <div class="wrap">
       <h1>Alper Şahin</h1>
-      <p class="lead">3rd-year Statistics and Computer Engineering student at Yıldız Technical University.</p>
+      <p>3rd-year Statistics and Computer Engineering student at Yıldız Technical University.</p>
+      <p class="note">Bu portföy taslak durumundadır. Yakın zamanda Tasarım ve Projeler eklenecektir.</p>
       <div class="buttons">
-        <a class="btn primary" href="https://github.com/alpersahin13">GitHub</a>
+        <a class="btn dark" href="https://github.com/alpersahin13">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/alper-%C5%9Fahin-8284312b4/">LinkedIn</a>
+        <a class="btn" href="cv.pdf">CV</a>
       </div>
     </div>
   </section>
 
-  <section id="about">
+  <section id="about" class="about">
     <div class="wrap split">
       <h2>About Me</h2>
-      <div>
+      <div class="body">
         <p>I'm a 3rd-year student at Yıldız Technical University, studying Statistics and Computer Engineering. I like problems that need both: cleaning a dataset, building a model, and checking whether the result actually explains something. Right now I'm working on machine learning projects in Python and improving my C/C++.</p>
-        <p class="second">Outside class I'm a university ambassador for Türkiye Veri Topluluğu and a fellow in the NEXA Fellowship. My latest project, Çay Buharı, lets you write in the steam of a glass of tea on your webcam, using MediaPipe hand tracking in the browser.</p>
       </div>
     </div>
   </section>
 
-  <section id="projects">
+  <section id="projects" class="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <article class="project">
-        <img src="https://alpersahin13.github.io/cay-buhari/screenshot.png" alt="Steam rising from a glass of tea, with a word written in it by finger" loading="lazy">
-        <div>
-          <h3>Çay Buharı</h3>
-          <p>Hold a glass of tea up to your webcam and steam rises from its rim. Write in the steam with your index finger, open your hand to wave it away, or blow into the mic to scatter it.</p>
-          <div class="row"><span class="label">How it works</span><span>MediaPipe finds the glass and tracks 21 points on your hand. The steam is drawn on a canvas that scrolls up a little every frame.</span></div>
-          <div class="row"><span class="label">Privacy</span><span>Runs fully in the browser. Camera and mic data never leave your computer.</span></div>
-          <ul class="tags"><li>JavaScript</li><li>MediaPipe</li><li>Computer vision</li><li>Canvas</li></ul>
-          <div class="links">
-            <a href="https://alpersahin13.github.io/cay-buhari/">Try the demo</a>
-            <a href="https://github.com/alpersahin13/cay-buhari">Code on GitHub</a>
-          </div>
+      <div class="cards">
+        <div class="slot">Grafik</div>
+        <div class="card">
+          <h3>Statistics project</h3>
+          <div>Ne bulmak istedim projemde</div>
+          <div><span class="grey">Sonuçlar</span><br>Bulduğum sonuçlar, çıkarımlarım</div>
+          <a class="code" href="#">Code on GitHub</a>
         </div>
-      </article>
+        <div class="slot">Terminal çıktısı</div>
+        <div class="card">
+          <h3>C assignment</h3>
+          <div class="grey">Kodun amacı ne</div>
+          <div class="grey">Bug kısımları ve bunları nasıl düzenlediğime dair</div>
+          <a class="code" href="#">Code on GitHub</a>
+        </div>
+        <div class="slot">Model sonucu</div>
+        <div class="card">
+          <h3>First machine learning model</h3>
+          <div class="grey">Modelin ve veri setinin tanıtımı</div>
+          <div class="grey">Testteki doğruluk değerleri</div>
+          <a class="code" href="#">Code on GitHub</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="tools">
+  <section class="tools">
     <div class="wrap split">
       <h2>Languages and tools</h2>
-      <div>
+      <div class="body rows">
         <div class="row"><span class="label">Languages</span><span>Python, R, C/C++, MySQL</span></div>
         <div class="row"><span class="label">Tools</span><span>Jupyter, pandas, NumPy, Matplotlib, Git and GitHub</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="log" class="log">
+    <div class="wrap split">
+      <h2>Learning log</h2>
+      <div class="body rows">
+        <div class="row"><span class="label">Hafta 2</span><span>Neler Öğrendim bu haftadan</span></div>
+        <div class="row"><span class="label">Hafta 1</span><span>İlk haftada öğrendiğim her şey</span></div>
       </div>
     </div>
   </section>
@@ -121,17 +195,13 @@
       <h2>Contact</h2>
       <p>I'm open to internships in data science and machine learning; email is the fastest way to reach me.</p>
       <div class="links">
-        <a href="mailto:alperahin01@gmail.com">alperahin01@gmail.com</a>
+        <a class="mail" href="mailto:alperahin01@gmail.com">alperahin01@gmail.com</a>
         <a href="https://www.linkedin.com/in/alper-%C5%9Fahin-8284312b4/">LinkedIn</a>
         <a href="https://github.com/alpersahin13">GitHub</a>
       </div>
     </div>
   </section>
 </main>
-
-<footer>
-  <div class="wrap">Alper Şahin · Hosted on GitHub Pages</div>
-</footer>
 
 </body>
 </html>
