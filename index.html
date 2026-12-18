@@ -7,7 +7,7 @@
 <meta name="description" content="Alper Şahin, 3rd-year Statistics and Computer Engineering student at Yıldız Technical University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 a{text-decoration:none}
@@ -87,16 +87,10 @@ main {
 .nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   max-width: 1280px;
   margin: 0 auto;
   padding: 1.6rem 7.5rem;
-}
-
-.brand {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 1.25rem;
-  font-weight: 600;
 }
 
 .menu {
@@ -130,9 +124,10 @@ main {
 }
 
 .hero h1 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: Syne, sans-serif;
   font-size: clamp(2.6rem, 6vw, 4.5rem);
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.05;
   margin-bottom: 1.25rem;
   text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
@@ -190,8 +185,10 @@ main {
 }
 
 .block h2 {
-  font-size: 1.75rem;
-  font-weight: 600;
+  font-family: Syne, sans-serif;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .split {
@@ -228,18 +225,6 @@ main {
 
 .card:hover {
   border-color: rgba(157, 184, 255, 0.45);
-}
-
-.slot {
-  display: flex;
-  min-height: 11rem;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed rgba(157, 184, 255, 0.35);
-  border-radius: 0.6rem;
-  background: rgba(20, 32, 70, 0.35);
-  color: var(--muted);
-  font-size: 0.9rem;
 }
 
 .shot {
@@ -462,7 +447,6 @@ main {
 <div class="giant" aria-hidden="true"></div>
 
 <nav class="nav">
-  <span class="brand">Alper Şahin</span>
   <div class="menu">
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
@@ -476,11 +460,10 @@ main {
   <section class="hero">
     <h1>Alper Şahin</h1>
     <p class="lead">3rd-year Statistics and Computer Engineering student at Yıldız Technical University.</p>
-    <p class="note">Bu portföy taslak durumundadır. Yakın zamanda Tasarım ve Projeler eklenecektir.</p>
     <div class="buttons">
       <a class="btn solid" href="https://github.com/alpersahin13">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/alper-%C5%9Fahin-8284312b4/">LinkedIn</a>
-      <a class="btn" href="cv.pdf">CV</a>
+      <a class="btn" href="cv.pdf" target="_blank" rel="noopener">CV</a>
     </div>
   </section>
 
@@ -505,42 +488,15 @@ main {
         </div>
       </article>
       <article class="card">
-        <a class="shot" href="https://alpersahin13.github.io/cay-buhari/"><img src="img/cay-buhari.jpg" width="1000" height="578" loading="lazy" alt="A hand holds a glass of tea to the webcam while a wavy trail of steam rises above it"></a>
+        <a class="shot" href="https://alpersahin13.github.io/cay-buhari/"><img src="img/cay-buhari.jpg" width="1000" height="902" loading="lazy" alt="Çay Buharı start screen: a tea glass with steam, the title and three steps: glass, write, scatter"></a>
         <div class="card-body">
-          <h3>Çay Buharı (Tea Steam)</h3>
+          <h3>Çay Buharı</h3>
           <div class="muted">Hold a glass of tea up to your webcam and steam rises from it. Write in the steam with your index finger, open your hand to wave it away, or blow into the microphone to scatter it.</div>
           <div class="muted">Hand tracking and glass detection use MediaPipe. Everything runs in the browser and the camera image is never sent anywhere.</div>
           <div class="card-links">
             <a class="code" href="https://alpersahin13.github.io/cay-buhari/">Try it</a>
             <a class="code" href="https://github.com/alpersahin13/cay-buhari">Code on GitHub</a>
           </div>
-        </div>
-      </article>
-      <article class="card">
-        <div class="slot">Grafik</div>
-        <div class="card-body">
-          <h3>Statistics project</h3>
-          <div class="muted">Ne bulmak istedim projemde</div>
-          <div class="muted"><span class="dim">Sonuçlar</span><br>Bulduğum sonuçlar, çıkarımlarım</div>
-          <a class="code" href="#">Code on GitHub</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="slot">Terminal çıktısı</div>
-        <div class="card-body">
-          <h3>C assignment</h3>
-          <div class="muted">Kodun amacı ne</div>
-          <div class="muted">Bug kısımları ve bunları nasıl düzenlediğime dair</div>
-          <a class="code" href="#">Code on GitHub</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="slot">Model sonucu</div>
-        <div class="card-body">
-          <h3>First machine learning model</h3>
-          <div class="muted">Modelin ve veri setinin tanıtımı</div>
-          <div class="muted">Testteki doğruluk değerleri</div>
-          <a class="code" href="#">Code on GitHub</a>
         </div>
       </article>
     </div>
