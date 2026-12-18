@@ -242,6 +242,43 @@ main {
   font-size: 0.9rem;
 }
 
+.shot {
+  display: block;
+  width: 100%;
+  border-radius: 0.6rem;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: auto;
+}
+
+.certs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.cert {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+}
+
+.cert .card-body {
+  padding: 0.25rem 0 0.25rem;
+}
+
 .card-body {
   display: flex;
   flex-direction: column;
@@ -371,6 +408,7 @@ main {
     text-align: center;
   }
   .split,
+  .certs,
   .card {
     grid-template-columns: 1fr;
     gap: 0.75rem;
@@ -428,6 +466,7 @@ main {
   <div class="menu">
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
     <a href="#log"><span class="long">Learning log</span><span class="short">Log</span></a>
     <a href="#contact">Contact</a>
   </div>
@@ -454,6 +493,18 @@ main {
     <h2>Projects</h2>
     <div class="cards">
       <article class="card">
+        <a class="shot" href="https://dreampath-mu.vercel.app/"><img src="img/dreampath.jpg" width="1000" height="562" alt="DreamPath result screen: three themes found in a dream, drawn as a small star map, with the matching words highlighted"></a>
+        <div class="card-body">
+          <h3>DreamPath</h3>
+          <div class="muted">A dream journal. You write your dream, it finds the themes and events in the text and suggests books, films, songs and games that share them.</div>
+          <div class="muted">Plain JavaScript, works in Turkish and English. Suggestions come from word matching and a tagged list; inside the app, AI is only used for the optional dream picture.</div>
+          <div class="card-links">
+            <a class="code" href="https://dreampath-mu.vercel.app/">Open the app</a>
+            <a class="code" href="https://github.com/alpersahin13/DREAMPATH">Code on GitHub</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
         <div class="slot">Grafik</div>
         <div class="card-body">
           <h3>Statistics project</h3>
@@ -478,6 +529,30 @@ main {
           <div class="muted">Modelin ve veri setinin tanıtımı</div>
           <div class="muted">Testteki doğruluk değerleri</div>
           <a class="code" href="#">Code on GitHub</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="education" class="block">
+    <h2>Education &amp; Competitions</h2>
+    <div class="certs">
+      <article class="card cert">
+        <a class="shot" href="certificates/btk-python-machine-learning.pdf"><img src="img/btk-python-machine-learning.jpg" width="900" height="636" loading="lazy" alt="BTK Akademi certificate of participation for Python ile Makine Öğrenmesi"></a>
+        <div class="card-body">
+          <h3>Machine Learning with Python</h3>
+          <div class="dim">BTK Akademi, <time datetime="2026-12-05">5 December 2026</time></div>
+          <div class="muted">I completed the online course “Python ile Makine Öğrenmesi”.</div>
+          <a class="code" href="certificates/btk-python-machine-learning.pdf">Certificate (PDF)</a>
+        </div>
+      </article>
+      <article class="card cert">
+        <a class="shot" href="certificates/btk-excel-fundamentals.pdf"><img src="img/btk-excel-fundamentals.jpg" width="900" height="636" loading="lazy" alt="BTK Akademi certificate of participation for Microsoft Excel Temelleri"></a>
+        <div class="card-body">
+          <h3>Microsoft Excel Fundamentals</h3>
+          <div class="dim">BTK Akademi, <time datetime="2026-12-12">12 December 2026</time></div>
+          <div class="muted">I completed the online course “Microsoft Excel Temelleri”.</div>
+          <a class="code" href="certificates/btk-excel-fundamentals.pdf">Certificate (PDF)</a>
         </div>
       </article>
     </div>
